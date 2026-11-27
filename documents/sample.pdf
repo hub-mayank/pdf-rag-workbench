@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 404 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+18 TL
+(Page 1: Artificial Intelligence Overview) Tj
+T* (Artificial intelligence \(AI\) is the simulation of human intelligence) Tj
+T* (processes by computer systems. These processes include learning,) Tj
+T* (reasoning, problem-solving, perception, and language understanding.) Tj
+T* (Modern AI systems are widely used in healthcare, finance, robotics,) Tj
+T* (and education.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 438 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+18 TL
+(Page 2: Machine Learning Fundamentals) Tj
+T* (Machine learning \(ML\) is a subset of artificial intelligence that) Tj
+T* (enables systems to learn patterns from data without being explicitly) Tj
+T* (programmed. Common paradigms include supervised learning, unsupervised) Tj
+T* (learning, and reinforcement learning. Vector databases store embeddings) Tj
+T* (to support fast semantic similarity search.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 403 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+18 TL
+(Page 3: Deep Learning and RAG) Tj
+T* (Deep learning is a specialized branch of machine learning based on) Tj
+T* (artificial neural networks with multiple layers. Cross-encoder models) Tj
+T* (score query-document pairs jointly for high-precision reranking, while) Tj
+T* (Retrieval-Augmented Generation \(RAG\) grounds LLM answers in retrieved) Tj
+T* (document chunks.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000652 00000 n 
+0000000778 00000 n 
+0000001267 00000 n 
+0000001393 00000 n 
+0000001847 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+1973
+%%EOF
