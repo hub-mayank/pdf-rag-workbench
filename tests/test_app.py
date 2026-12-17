@@ -139,3 +139,23 @@ def test_benchmark():
         assert [r["score"] for r in a["reranked"]] == sorted(
             [r["score"] for r in a["candidates"]], reverse=True
         )[:5]
+
+
+def test_missing_qualifiers():
+    doc = client.post("/api/documents/sample").json()
+    for q in [
+        "Is the stipend taxable?",
+        "Will I get a laptop for my internship?",
+        "Are the interviews online?",
+        "Is there a registration fee?",
+        "Does the company pay for travel to the interview?",
+        "What is the dress code for interviews?",
+        "Can I submit a late application?",
+        "Are hostel rooms provided?",
+        "What is the joining bonus?",
+    ]:
+        a = client.post(
+            "/api/ask",
+            json=dict(pages=doc["pages"], vectors=doc["vectors"], question=q),
+        ).json()
+        assert a["answer"] == MISSING and not a["citations"], q

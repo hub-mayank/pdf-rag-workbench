@@ -76,6 +76,7 @@ def session():
 
 def embed(texts):
     import numpy as np
+
     model = session()
     if not model:
         return None

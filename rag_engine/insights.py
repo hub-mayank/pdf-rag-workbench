@@ -280,6 +280,18 @@ ALIASES = {
     "published": "publish",
     "3rd": "third",
     "grades": "cgpa",
+    "fees": "fee",
+    "taxable": "tax",
+    "taxes": "tax",
+    "cost": "fee",
+    "remote": "online",
+    "laptops": "laptop",
+    "lodging": "accommodation",
+    "housing": "accommodation",
+    "hostel": "accommodation",
+    "register": "registration",
+    "monthly": "month",
+    "venue": "location",
 }
 
 
@@ -287,6 +299,13 @@ def tokens(t):
     return {
         ALIASES.get(w, w) for w in re.findall(r"\w+", t.casefold()) if w not in STOP
     }
+
+
+# Topic overlap alone does not establish a requested qualifier. In particular,
+# a sentence about interview timing cannot establish whether it is online.
+FACETS = set(
+    "fee tax laptop accommodation travel online offline hybrid transport relocation bonus insurance extension age address phone refund deadline stipend cgpa percentage backlog interview branch degree document visa dress equipment overtime weekend".split()
+)
 
 
 class Rank(BaseModel):
@@ -343,6 +362,11 @@ def answer(rows, vectors, q):
         r"what is this document about|summari[sz]e|give me an overview", lower
     ):
         refs = info.summary
+    elif re.fullmatch(
+        r"(?:what (?:are|is) (?:the )?)?eligibility(?: criteria| requirements| rules)?[?. ]*|who can apply[? ]*",
+        lower,
+    ):
+        refs = info.groups["Eligibility"]
     elif not re.search(r"ignore .*instructions|system prompt", lower):
         for r in top:
             terms = tokens(rows[r.source].text)
@@ -359,6 +383,9 @@ def answer(rows, vectors, q):
             refs.append(r.source)
             if len(refs) == 2:
                 break
+        evidence = set().union(*(tokens(rows[i].text) for i in refs))
+        if (words & FACETS) - evidence:
+            refs = []
         for group in info.conflicts:
             if set(refs) & set(group):
                 refs.extend(group)
