@@ -321,7 +321,7 @@ def answer(rows, vectors, q):
             sim
             + 0.52 * overlap
             + 0.12 * bool(re.search(r"\d", s.text))
-            - 0.38 * (len(s.text) < 28 and not re.search(r"[.:!?\d]", s.text))
+            - 0.58 * (len(s.text) < 28 and not re.search(r"[.:!?\d]", s.text))
         )
         if re.search(r"\bwhere\b|venue|location", q, re.I) and re.search(
             r"\bvenue\b|location|\bat [A-Z]|\bin [A-Z]", s.text

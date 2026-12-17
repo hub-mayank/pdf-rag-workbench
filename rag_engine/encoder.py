@@ -7,7 +7,6 @@ from urllib.request import urlopen
 import os
 import tempfile
 import time
-import numpy as np
 
 REPO = "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/"
 FILES = {
@@ -76,6 +75,7 @@ def session():
 
 
 def embed(texts):
+    import numpy as np
     model = session()
     if not model:
         return None
