@@ -1,0 +1,10 @@
+-r requirements.txt
+sentence-transformers==5.1.2
+transformers==4.57.3
+torch==2.9.1
+chromadb==1.5.9
+google-genai==3.11.1
+pypdf
+python-dotenv
+fastapi
+uvicorn

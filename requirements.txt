@@ -1,8 +1,9 @@
-pypdf
-sentence-transformers
-chromadb
-google-genai
-python-dotenv
-numpy
-fastapi
-uvicorn
+fastapi==0.168.2
+uvicorn==0.58.0
+python-dotenv==1.2.4
+pypdf==7.4.1
+pypdfium2==5.15.2
+pillow==13.0.0
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.22.2

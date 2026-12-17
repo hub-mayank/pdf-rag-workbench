@@ -32,7 +32,7 @@ class Settings:
 
     @property
     def gemini_api_key(self) -> str:
-        load_dotenv(override=True)
+        load_dotenv(override=False)
         key = os.getenv("GEMINI_API_KEY", "").strip()
         if key == "put_your_gemini_api_key_here":
             return ""
@@ -40,6 +40,11 @@ class Settings:
 
 
 def get_settings() -> Settings:
-    load_dotenv(override=True)
-    return Settings()
-
+    load_dotenv(override=False)
+    return Settings(
+        host=os.getenv("HOST", Settings.host),
+        port=int(os.getenv("PORT", Settings.port)),
+        embedding_model=os.getenv("EMBEDDING_MODEL", Settings.embedding_model),
+        reranker_model=os.getenv("RERANKER_MODEL", Settings.reranker_model),
+        gemini_model=os.getenv("GEMINI_MODEL", Settings.gemini_model),
+    )

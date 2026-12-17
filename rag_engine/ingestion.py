@@ -45,13 +45,14 @@ class PDFDocumentProcessor:
             pages = json.loads(self.settings.pages_path.read_text(encoding="utf-8"))
 
         cleaned = [
-            {"page": p["page"], "text": self.sanitize_text(p["text"])}
-            for p in pages
+            {"page": p["page"], "text": self.sanitize_text(p["text"])} for p in pages
         ]
         self._write_json(self.settings.cleaned_path, cleaned)
         return cleaned
 
-    def build_chunks(self, cleaned_pages: list[dict] | None = None) -> list[dict]:
+    def build_chunks(
+        self, cleaned_pages: list[dict] | None = None, *, persist=True
+    ) -> list[dict]:
         size = self.settings.chunk_size
         overlap = self.settings.chunk_overlap
         if size <= 0:
@@ -82,10 +83,13 @@ class PDFDocumentProcessor:
         if not chunks:
             raise ValueError("No chunks generated from the document.")
 
-        self._write_json(self.settings.chunks_path, chunks)
+        if persist:
+            self._write_json(self.settings.chunks_path, chunks)
         return chunks
 
-    def run_all(self, pdf_path: Path | None = None) -> tuple[list[dict], list[dict], list[dict]]:
+    def run_all(
+        self, pdf_path: Path | None = None
+    ) -> tuple[list[dict], list[dict], list[dict]]:
         pages = self.extract_pages(pdf_path)
         cleaned = self.clean_pages(pages)
         chunks = self.build_chunks(cleaned)
@@ -97,4 +101,3 @@ class PDFDocumentProcessor:
         path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-

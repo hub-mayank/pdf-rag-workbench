@@ -4,3 +4,15 @@ __pycache__/
 *.pyc
 chroma_db/
 data/
+
+.venv/
+*.db*
+*.sqlite*
+.vercel/
+models/
+*.pdf
+!static/circular.pdf
+*.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
