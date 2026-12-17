@@ -16,3 +16,4 @@ models/
 !.env.example
 .pytest_cache/
 .ruff_cache/
+public/
