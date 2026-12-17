@@ -504,8 +504,10 @@ $("desk").onclick = async (e) => {
 try {
   doc = await restore();
   if (doc) openDoc();
+  else $("start").hidden = false;
 } catch {
-  notify("Enable browser storage to save a workspace.");
+  $("start").hidden = false;
+  notify("Enable browser storage to save a workspace.", true);
 }
 fetch("/api/status")
   .then((r) => r.json())
