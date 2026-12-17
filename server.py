@@ -143,12 +143,18 @@ def inspect_pdf(data, page=None):
                     tp = p.get_textpage()
                     if tp.count_chars() > 40000:
                         raise HTTPException(413, "Page too dense. Split this PDF.")
-                    pages.append(
-                        "\n".join(
-                            PDFDocumentProcessor.sanitize_text(t)
-                            for t in tp.get_text_bounded().splitlines()
-                        )
-                    )
+                    lines = []
+                    for raw in tp.get_text_bounded().splitlines():
+                        line = PDFDocumentProcessor.sanitize_text(raw)
+                        if (
+                            lines
+                            and line[:1].islower()
+                            and not lines[-1].endswith((".", "!", "?"))
+                        ):
+                            lines[-1] += " " + line
+                        elif line:
+                            lines.append(line)
+                    pages.append("\n".join(lines))
                 if not any(s.strip() for s in pages):
                     raise HTTPException(
                         422, "No selectable text. Run OCR on scanned pages first."
