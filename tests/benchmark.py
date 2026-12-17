@@ -1,8 +1,11 @@
-import json, time, statistics
+import json
+import statistics
+import time
 from pathlib import Path
-from server import sample, ask, Query
+
 from rag_engine.insights import MISSING
 from rag_engine.metrics import hit_rate_at_k
+from server import Query, ask, sample
 
 if __name__ == "__main__":
     doc = sample()

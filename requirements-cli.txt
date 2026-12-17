@@ -7,3 +7,8 @@ pypdf
 python-dotenv
 fastapi
 uvicorn
+pypdfium2==5.15.2
+pillow==13.0.0
+onnxruntime==1.26.0
+numpy==2.5.5
+tokenizers==0.22.2

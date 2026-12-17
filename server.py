@@ -10,30 +10,30 @@ from time import monotonic
 
 import numpy as np
 import pypdfium2 as pdf
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
 from rag_engine.config import get_settings
 from rag_engine.encoder import embed
+from rag_engine.ingestion import PDFDocumentProcessor
 from rag_engine.insights import (
+    Answer,
     Overview,
     Passage,
-    Answer,
     answer,
+    compare,
     overview,
     passages,
-    compare,
 )
-from rag_engine.ingestion import PDFDocumentProcessor
 
 cfg = get_settings()
 ROOT = Path(__file__).parent
-MAX_MB = int(os.getenv("MAX_MB", 3))
-MAX_PAGES = int(os.getenv("MAX_PAGES", 30))
+MAX_MB = int(os.getenv("MAX_MB", "3"))
+MAX_PAGES = int(os.getenv("MAX_PAGES", "30"))
 MAX_BYTES = MAX_MB * 1024**2
 app = FastAPI(title="evidlens", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"))
@@ -111,12 +111,12 @@ def home():
 @app.get("/api/health")
 @app.get("/api/status")
 def status():
-    return dict(
-        status="ok",
-        max_mb=MAX_MB,
-        max_pages=MAX_PAGES,
-        encoder=os.getenv("WEB_ENCODER", "minilm"),
-    )
+    return {
+        "status": "ok",
+        "max_mb": MAX_MB,
+        "max_pages": MAX_PAGES,
+        "encoder": os.getenv("WEB_ENCODER", "minilm"),
+    }
 
 
 def inspect_pdf(data, page=None):

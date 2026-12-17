@@ -1,7 +1,7 @@
 """Generate the original fixture, from repository root."""
 
-from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
+from reportlab.pdfgen.canvas import Canvas
 
 pages = [
     (

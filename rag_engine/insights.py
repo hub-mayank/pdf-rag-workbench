@@ -1,8 +1,9 @@
 """Page-local evidence. No text produced by a language model enters a citation."""
 
 import re
+
 from pydantic import BaseModel
-import numpy as np
+
 from .encoder import embed
 from .ingestion import PDFDocumentProcessor
 
@@ -53,9 +54,11 @@ def passages(pages):
             if not sentence:
                 continue
             parts = (
-                processor.build_chunks([dict(page=page, text=sentence)], persist=False)
+                processor.build_chunks(
+                    [{"page": page, "text": sentence}], persist=False
+                )
                 if len(sentence) > 500
-                else [dict(text=sentence)]
+                else [{"text": sentence}]
             )
             for part in parts:
                 rows.append(Passage(page=page, text=part["text"]))
@@ -67,7 +70,9 @@ def passages(pages):
 def rules_for(i, t):
     # Reject conditional or qualified clauses that need interpretation.
     if re.search(
-        r"\b(if|except|unless|relaxation|not|preferred|waiver|maximum cgpa)\b", t, re.I
+        r"\b(if|except|unless|relaxation|not|preferred|waiver|maximum cgpa)\b",
+        t,
+        re.IGNORECASE,
     ):
         return []
     patterns = [
@@ -103,7 +108,7 @@ def rules_for(i, t):
     ]
     out = []
     for field, op, pat in patterns:
-        match = re.search(pat, t, re.I)
+        match = re.search(pat, t, re.IGNORECASE)
         if not match:
             continue
         if field == "CGPA" and (
@@ -119,7 +124,7 @@ def rules_for(i, t):
                 if not value[0].isdigit()
                 else value[0]
             )
-        values = re.split(r"\s*(?:,|/|\bor\b|\band\b)\s*", value, flags=re.I)
+        values = re.split(r"\s*(?:,|/|\bor\b|\band\b)\s*", value, flags=re.IGNORECASE)
         out.append(Rule(field=field, op=op, values=[v for v in values if v], source=i))
     return out
 
@@ -128,7 +133,10 @@ def compare(rules, profile):
     results = []
     for r in rules:
         v = profile.get(r.field, "").strip()
-        norm = lambda x: re.sub(r"[\s.]", "", x).casefold()
+
+        def norm(x):
+            return re.sub(r"[\s.]", "", x).casefold()
+
         verdict = "More information needed"
         if any(s.field == r.field and s.values != r.values for s in rules):
             verdict = "Conflicting information"
@@ -148,13 +156,15 @@ def compare(rules, profile):
                     else float(v) <= float(r.values[0])
                 )
             verdict = "Meets requirement" if ok else "Does not meet requirement"
-        results.append(dict(source=r.source, field=r.field, verdict=verdict))
+        results.append({"source": r.source, "field": r.field, "verdict": verdict})
     return results
 
 
 def overview(rows, vectors):
     def find(pattern):
-        return [i for i, s in enumerate(rows) if re.search(pattern, s.text, re.I)]
+        return [
+            i for i, s in enumerate(rows) if re.search(pattern, s.text, re.IGNORECASE)
+        ]
 
     groups = {k: find(p)[:15] for k, p in GROUPS.items()}
     rules = [r for i, s in enumerate(rows) for r in rules_for(i, s.text)]
@@ -208,19 +218,17 @@ def overview(rows, vectors):
         )
     summary = list(
         dict.fromkeys(
-            (
-                [
-                    next(
-                        (
-                            i
-                            for i, s in enumerate(rows)
-                            if len(s.text) > 35 and not s.text.isupper()
-                        ),
-                        title,
-                    )
-                ]
-                + body
-            )
+            [
+                next(
+                    (
+                        i
+                        for i, s in enumerate(rows)
+                        if len(s.text) > 35 and not s.text.isupper()
+                    ),
+                    title,
+                )
+            ]
+            + body
         )
     )[:2]
     suggestions = [
@@ -342,11 +350,11 @@ def answer(rows, vectors, q):
             + 0.12 * bool(re.search(r"\d", s.text))
             - 0.58 * (len(s.text) < 28 and not re.search(r"[.:!?\d]", s.text))
         )
-        if re.search(r"\bwhere\b|venue|location", q, re.I) and re.search(
+        if re.search(r"\bwhere\b|venue|location", q, re.IGNORECASE) and re.search(
             r"\bvenue\b|location|\bat [A-Z]|\bin [A-Z]", s.text
         ):
             score += 0.45
-        if re.search(r"\bwhen\b|date", q, re.I) and re.search(r"\d", s.text):
+        if re.search(r"\bwhen\b|date", q, re.IGNORECASE) and re.search(r"\d", s.text):
             score += 0.20
         ranks.append(Rank(source=i, similarity=round(sim, 4), score=round(score, 4)))
     candidates = sorted(ranks, key=lambda r: -r.similarity)[:12]

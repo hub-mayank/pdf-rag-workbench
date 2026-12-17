@@ -1,11 +1,13 @@
-from io import BytesIO
 from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+
 import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfWriter
-from server import app, index, ROOT
-from rag_engine.insights import passages, overview, compare, answer, MISSING
+
 from rag_engine.ingestion import PDFDocumentProcessor
+from rag_engine.insights import MISSING, answer, compare, overview, passages
+from server import ROOT, app, index
 
 client = TestClient(app)
 
@@ -55,7 +57,7 @@ def test_rejections(n, key, expected):
 
 def test_chunks():
     p = PDFDocumentProcessor()
-    rows = p.build_chunks([dict(text="x" * 890, page=7)], persist=False)
+    rows = p.build_chunks([{"text": "x" * 890, "page": 7}], persist=False)
     assert rows[0]["text"][-100:] == rows[1]["text"][:100] and rows[1]["page"] == 7
     assert passages(["", "abcd"])[0].page == 2
 
@@ -124,7 +126,7 @@ def test_benchmark():
     for q, pages, words in json.loads((ROOT / "tests/questions.json").read_text()):
         a = client.post(
             "/api/ask",
-            json=dict(pages=doc["pages"], vectors=doc["vectors"], question=q),
+            json={"pages": doc["pages"], "vectors": doc["vectors"], "question": q},
         ).json()
         assert {doc["rows"][i]["page"] for i in a["citations"]} == set(pages), q
         for i in a["citations"]:
@@ -156,6 +158,6 @@ def test_missing_qualifiers():
     ]:
         a = client.post(
             "/api/ask",
-            json=dict(pages=doc["pages"], vectors=doc["vectors"], question=q),
+            json={"pages": doc["pages"], "vectors": doc["vectors"], "question": q},
         ).json()
         assert a["answer"] == MISSING and not a["citations"], q

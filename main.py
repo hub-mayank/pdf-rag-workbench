@@ -36,7 +36,7 @@ def cmd_chat() -> None:
         try:
             print("\nBot:", responder.answer(question))
         except Exception as err:
-            print(f"Error: {err}")
+            print(f"Retrieval failed ({type(err).__name__}). Check the index and model installation.")
         print("\n" + "-" * 55)
 
 
@@ -66,7 +66,7 @@ def cmd_serve() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="PDF RAG Workbench CLI")
+    parser = argparse.ArgumentParser(description="evidlens · PDF RAG Workbench CLI")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("ingest", help="Extract, clean, chunk, and index documents/sample.pdf")
     sub.add_parser("chat", help="Start interactive CLI chatbot")

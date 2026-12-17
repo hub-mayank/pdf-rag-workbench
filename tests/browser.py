@@ -1,8 +1,9 @@
 """End-to-end checks and real screenshots in a fresh Chromium context."""
 
-from playwright.sync_api import sync_playwright, expect
 import sys
 from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
 
 base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8391"
 out = Path("docs/screenshots")
@@ -23,7 +24,7 @@ with sync_playwright() as p:
 
     def widths():
         for w, h in [(390, 844), (800, 1024), (1440, 960)]:
-            page.set_viewport_size(dict(width=w, height=h))
+            page.set_viewport_size({"width": w, "height": h})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
 
     def shot(name):

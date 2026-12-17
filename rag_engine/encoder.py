@@ -1,12 +1,12 @@
 """Only the model is shared. Neither queries nor document vectors are cached."""
 
+import os
+import tempfile
+import time
 from hashlib import sha256
 from pathlib import Path
 from threading import Lock
 from urllib.request import urlopen
-import os
-import tempfile
-import time
 
 REPO = "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/"
 FILES = {
